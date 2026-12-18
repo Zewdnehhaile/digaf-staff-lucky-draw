@@ -238,7 +238,7 @@ export function registerAuthRoutes(app: Express): void {
         bootstrapKeyRequired: Boolean(getEnvConfig().superAdminBootstrapKey),
       });
     } catch (err: any) {
-      return res.status(503).json({
+      return res.status(200).json({
         dbConfigured: true,
         dbError: err?.message || "Database connection error",
         needsSuperAdminSetup: false,
